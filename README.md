@@ -1,32 +1,69 @@
-# Zig Project Starter
+# **Zig Project Starter**
 
-a minimal starter template for Zig projects, including build script, source structure, and testing setup.
+A minimal starter template for Zig projects, including a build script, source structure, testing, and documentation generation.
 
-Requirements
-- Zig >= 0.15.0
+## **Requirements**
 
-Quick start
-1. Clone: `git clone https://github.com/muhammad-fiaz/zig-project-starter.git`
-2. Enter: `cd zig-project-starter`
-3. Build: `zig build`
-4. Run: `zig build run` (if a run step is configured)
-5. Test: `zig test`
+\- Zig 0.17.1 or later
 
-Project layout
-- `build.zig` — central build script
-- `src/lib.zig` — library code
-- `src/main.zig` — demo executable
-- `tests/lib_test.zig` — unit tests
-- `examples/` — small demos (optional)
+## **Quick Start**
 
-Dependencies
-- Fetch and save a Zig package: `zig fetch --save https://github.com/owner/zig-package.git`
-- Import a fetched dependency: `@import("zig-cache/deps/github.com-owner-zig-package/src/lib.zig")`
-- Or wire dependencies into `build.zig` per your workflow/version of Zig
+```bash
+git clone https://github.com/muhammad-fiaz/zig-project-starter.git
+cd zig-project-starter
+zig build
+```
 
-Notes
-- Run `zig fmt` to format code.
-- `zig-cache` and `zig-out` are build artifacts and should be ignored by git.
+## **Build Commands**
 
-License
-- MIT
+| Command          | Description                |
+| ---------------- | -------------------------- |
+| `zig build`      | Build the project          |
+| `zig build test` | Run unit tests             |
+| `zig build docs` | Generate API documentation |
+| `zig fmt .`      | Format source files        |
+
+## **Project Structure**
+
+```plaintext
+zig-project-starter/
+├── src/
+│   └── root.zig
+├── build.zig
+├── build.zig.zon
+├── .gitignore
+├── LICENSE
+└── README.md
+```
+
+## **Build Options**
+
+```bash
+zig build -Doptimize=ReleaseFast
+zig build -Doptimize=ReleaseSafe
+zig build -Doptimize=ReleaseSmall
+```
+
+## **Documentation**
+
+Generate API documentation:
+
+```bash
+zig build docs
+```
+
+Documentation is generated in `zig-out/docs/`.
+
+## **Dependencies**
+
+Fetch and register a dependency:
+
+```bash
+zig fetch --save https://github.com/owner/zig-package.git
+```
+
+Import the dependency through `build.zig` and use its registered module name in your source code.
+
+## **License**
+
+MIT
